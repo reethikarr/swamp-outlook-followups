@@ -1,6 +1,6 @@
 manifestVersion: 1
 name: "@reethikarr/outlook-followups"
-version: "2026.12.28.2"
+version: "2026.12.28.4"
 description: "Flag Outlook mail you still owe a reply or a form to, via Microsoft Graph. Read-only (Mail.Read), device-code sign-in, no secrets in the definition. Methods: signIn, scan."
 license: MIT
 repository: https://github.com/reethikarr/swamp-outlook-followups
@@ -13,5 +13,5 @@ labels:
   - microsoft-graph
   - reminders
 additionalFiles:
-  - extensions/docs/outlook-followups-README.md
+  - extensions/docs/outlook-followups/README.md
   - extensions/docs/LICENSE

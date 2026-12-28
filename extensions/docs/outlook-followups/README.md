@@ -24,3 +24,26 @@ Flag Outlook mail you still owe a reply or a form to. Read-only
   false positives.
 - Reads at most 5 pages of results per scan.
 - Retries Graph 429 and 503 up to 3 times.
+
+## Example
+
+Sign in once, then scan the last three days:
+
+```bash
+swamp model method run outlook signIn
+swamp model method run outlook scan --input daysBack=3
+```
+
+The scan prints one line per message with its kind (`reply`, `form` or
+`flagged`) and its age in hours. Nothing is sent, moved or marked.
+
+## Keep the token out of the definition
+
+The sign-in stores the access token as a sensitive resource, so the model
+definition holds no secret:
+
+```yaml
+type: "@reethikarr/outlook-followups"
+name: outlook
+globalArguments: {}
+```

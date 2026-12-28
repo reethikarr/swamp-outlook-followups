@@ -10,6 +10,7 @@
 
 import { z } from "npm:zod@4.4.3";
 
+/** One message as read from Microsoft Graph, trimmed to the fields the scan needs. */
 export interface RawMessage {
   id: string;
   subject: string;
@@ -20,8 +21,10 @@ export interface RawMessage {
   flagStatus: string;
 }
 
+/** Why a message needs a follow-up: a form to fill, a reply owed, or a flag you set. */
 export type FollowUpKind = "form" | "reply" | "flagged";
 
+/** A message you still owe an answer to, with its age in hours. */
 export interface FollowUp {
   id: string;
   subject: string;
@@ -114,6 +117,7 @@ type Context = {
   ) => Promise<unknown>;
 };
 
+/** The model definition: `signIn` for device-code login and `scan` for the inbox read. */
 export const model = {
   type: "@reethikarr/outlook-followups",
   version: "2026.12.28.2",
